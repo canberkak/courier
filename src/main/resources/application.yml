@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: courier
+  datasource:
+    url: jdbc:postgresql://localhost:5555/courier
+    username: courier
+    password: courier
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      idle-timeout: 300000
+      max-lifetime: 900000
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:/db-changelog/main.xml
+    database-change-log-lock-table: liquibase_change_lock
+    database-change-log-table: liquibase_change_log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  show-actuator: true
+  swagger-ui:
+    path: /swagger-ui.html
+
+distance:
+  calculator: haversine  # haversine, spherical, equirectangular
+
+store:
+  entrance:
+    radius-meters: 100.0
+    reentry-threshold-seconds: 60

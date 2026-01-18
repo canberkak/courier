@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="1" author="canberk" failOnError="true">
+        <sql endDelimiter=";" splitStatements="true">
+
+            CREATE TABLE store
+            (
+                id           BIGSERIAL PRIMARY KEY,
+                name         VARCHAR(255)             NOT NULL,
+                lat          DOUBLE PRECISION         NOT NULL,
+                lng          DOUBLE PRECISION         NOT NULL,
+                created_date TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+                updated_date TIMESTAMP WITH TIME ZONE
+            );
+
+            CREATE TABLE courier_location
+            (
+                id           BIGSERIAL PRIMARY KEY,
+                courier_id   BIGINT                   NOT NULL,
+                lat          DOUBLE PRECISION         NOT NULL,
+                lng          DOUBLE PRECISION         NOT NULL,
+                time         TIMESTAMP WITH TIME ZONE NOT NULL,
+                created_date TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+                updated_date TIMESTAMP WITH TIME ZONE
+            );
+
+            CREATE INDEX idx_courier_location_courier_id ON courier_location (courier_id);
+
+            CREATE TABLE store_entrance
+            (
+                id           BIGSERIAL PRIMARY KEY,
+                courier_id   BIGINT                   NOT NULL,
+                store_id     BIGINT                   NOT NULL REFERENCES store (id),
+                entry_time   TIMESTAMP WITH TIME ZONE NOT NULL,
+                created_date TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+                updated_date TIMESTAMP WITH TIME ZONE
+            );
+
+            CREATE INDEX idx_store_entrance_courier_store ON store_entrance (courier_id, store_id);
+
+        </sql>
+    </changeSet>
+</databaseChangeLog>
